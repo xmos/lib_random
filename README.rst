@@ -6,9 +6,9 @@ lib_random: Random Number Generation
 
 :vendor: XMOS
 :version: 1.3.1
-:scope: General Use
+:scope: General use
 :description: Random number generation
-:category: General Purpose
+:category: General purpose
 :keywords: random
 :devices: xcore.ai, xcore-200
 
@@ -36,13 +36,13 @@ Known issues
 Development repo
 ****************
 
-* `lib_random <https://www.github.com/xmos/lib_random>`_
+* `lib_random <https://www.github.com/xmos/lib_random>`_ (https://www.github.com/xmos/lib_random)
 
 **************
 Required tools
 **************
 
-* XMOS XTC Tools: 15.3.0
+* XMOS XTC Tools: 15.3.1
 
 *********************************
 Required libraries (dependencies)
@@ -62,4 +62,5 @@ The following application notes use this library:
 Support
 *******
 
-This package is supported by XMOS Ltd. Issues can be raised against the software at: http://www.xmos.com/support
+This package is supported by XMOS Ltd. Issues can be raised against the software at
+`www.xmos.com/support <https://www.xmos.com/support>`_ or using GitHub `issues <https://github.com/xmos/lib_random/issues>`_.
