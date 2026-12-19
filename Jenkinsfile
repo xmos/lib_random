@@ -14,16 +14,6 @@ pipeline {
             description: 'XTC tools version'
         )
         string(
-            name: 'TOOLS_VERSION_VX',
-            defaultValue: 'bob@develop',
-            description: 'VX tools version'
-        )
-        string(
-            name: 'TOOLS_VERSION_VX_XCC',
-            defaultValue: 'xtc@16.0.0',
-            description: 'VX (XTC) tools version'
-        )
-        string(
             name: 'XMOSDOC_VERSION',
             defaultValue: 'v8.1.2',
             description: 'xmosdoc version'
@@ -66,8 +56,10 @@ pipeline {
 
                 stage('Examples build') {
                     steps {
-                        dir("${REPO_NAME}/examples") {
-                            xcoreBuildAllArch()
+                        withTools(params.TOOLS_VERSION_XS) {
+                            dir("${REPO_NAME}/examples") {
+                                xcoreBuild()
+                            }
                         }
                     }
                 }
