@@ -1,16 +1,16 @@
 :orphan:
 
 ####################################
-lib_random: Random Number Generation
+lib_random: Random number generation
 ####################################
 
 :vendor: XMOS
 :version: 1.3.1
-:scope: General use
+:scope: General Use
 :description: Random number generation
-:category: General purpose
-:keywords: random
-:devices: xcore.ai, xcore-200
+:category: General Purpose
+:keywords: Utility
+:devices: xcore-200, xcore.ai
 
 *******
 Summary
@@ -53,8 +53,6 @@ Required libraries (dependencies)
 *************************
 Related application notes
 *************************
-
-The following application notes use this library:
 
 * None
 
