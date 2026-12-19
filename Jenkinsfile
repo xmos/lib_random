@@ -87,7 +87,11 @@ pipeline {
                                         }
                                     }
                                 }
-                                junit "${REPO_NAME}/tests/**/pytest_*.xml"
+                            }
+                            post {
+                                always {
+                                    junit "${REPO_NAME}/tests/**/pytest_*.xml"
+                                }
                             }
                         }
 
@@ -121,16 +125,20 @@ pipeline {
                             }
                         }
                         stage('Build Analysis SW') {
-                            agent {
-                                dockerfile {
-                                    filename "${REPO_NAME}/Dockerfile"
-                                    reuseNode true
-                                }
-                            }
                             steps {
-                                dir("${REPO_NAME}/submodules/SP800-90B_EntropyAssessment/cpp") {
-                                    sh '(cd /lib/x86_64-linux-gnu; tar cf - libdivsu*) | tar xf -'
-                                    sh 'make -k'
+                                dir(REPO_NAME) {
+                                    script {
+                                        // Run the analyser with this same runtime; XTAG stays on the host.
+                                        env.LIB_RANDOM_ANALYSER_IMAGE = sh(
+                                            script: 'docker build --quiet .',
+                                            returnStdout: true
+                                        ).trim()
+                                        docker.image(env.LIB_RANDOM_ANALYSER_IMAGE).inside {
+                                            dir('submodules/SP800-90B_EntropyAssessment/cpp') {
+                                                sh 'make iid'
+                                            }
+                                        }
+                                    }
                                 }
                             }
                         }
@@ -142,11 +150,20 @@ pipeline {
                                         createVenv(reqFile: "requirements.txt")
                                         withVenv {
                                             xcoreBuild(archiveBins: false)
-                                            sh "pytest -k _hw  -vv -s test_hw.py --junitxml=pytest_result.xml"
+                                            // withXTAG needs xtagctl, which is internal to XMOS, so it
+                                            // is not in the public tests/requirements.txt
+                                            sh "pip install git+ssh://git@github0.xmos.com/xmos-int/xtagctl.git@v3.0.0"
+                                            withXTAG(["XCORE-AI-EXPLORER"]) { xtagIds ->
+                                                sh "pytest -k _hw -vv -s test_hw.py --adapter-id ${xtagIds[0]} --junitxml=pytest_result.xml"
+                                            }
                                         }
                                     }
                                 }
-                                junit "${REPO_NAME}/tests/**/pytest_*.xml"
+                            }
+                            post {
+                                always {
+                                    junit "${REPO_NAME}/tests/**/pytest_*.xml"
+                                }
                             }
                         }
 
