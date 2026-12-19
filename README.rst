@@ -1,7 +1,7 @@
 :orphan:
 
 ####################################
-lib_random: Random Number Generation
+lib_random: Random number generation
 ####################################
 
 :vendor: XMOS
@@ -9,7 +9,7 @@ lib_random: Random Number Generation
 :scope: General Use
 :description: Random number generation
 :category: General Purpose
-:keywords: random
+:keywords: Utility
 :devices: xcore-200, xcore.ai
 
 *******
