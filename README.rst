@@ -6,11 +6,11 @@ lib_random: Random Number Generation
 
 :vendor: XMOS
 :version: 1.3.1
-:scope: General use
+:scope: General Use
 :description: Random number generation
-:category: General purpose
+:category: General Purpose
 :keywords: random
-:devices: xcore.ai, xcore-200
+:devices: xcore-200, xcore.ai
 
 *******
 Summary
@@ -53,8 +53,6 @@ Required libraries (dependencies)
 *************************
 Related application notes
 *************************
-
-The following application notes use this library:
 
 * None
 
